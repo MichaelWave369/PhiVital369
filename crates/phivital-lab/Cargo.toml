@@ -1,0 +1,12 @@
+[package]
+name = "phivital-lab"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+[dependencies]
+phivital-core.workspace = true
+phivital-engine.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+[lints]
+workspace = true
