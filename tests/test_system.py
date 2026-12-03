@@ -135,10 +135,19 @@ class SystemAcceptance(unittest.TestCase):
         with Service() as s:
             scope = s.request("workers/start", {})["scope"]
             s.request("workers/stall", {})
-            time.sleep(1.3)
-            snapshot = s.request("snapshot")
-            worker = next(e for e in snapshot["snapshot"]["entities"] if e["entity"]["id"] == "owned-worker")
-            self.assertTrue(any(d["condition"] == "execution_stall" for d in worker["diagnoses"]))
+            # Progress is sampled once per second. The first sample can still
+            # contain ticks emitted before STALL, so await the observed fault
+            # instead of assuming the host's scheduling phase after one sleep.
+            deadline = time.monotonic() + 8
+            while True:
+                snapshot = s.request("snapshot")
+                self.assertIsNone(snapshot["last_error"])
+                worker = next(e for e in snapshot["snapshot"]["entities"] if e["entity"]["id"] == "owned-worker")
+                stalled = any(d["condition"] == "execution_stall" for d in worker["diagnoses"])
+                if stalled or time.monotonic() >= deadline:
+                    break
+                time.sleep(0.1)
+            self.assertTrue(stalled, worker["diagnoses"])
             p = s.request("recovery/propose", {"scope": scope, "action": "RESTART"})
             self.assertEqual(s.request("recovery/execute", {"proposal": p})["outcome"], "DENIED")
             p = s.request("recovery/propose", {"scope": scope, "action": "RESTART"})
