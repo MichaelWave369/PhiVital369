@@ -1,0 +1,65 @@
+{
+  "browser_checks": [
+    {
+      "viewport": [
+        1440,
+        1000
+      ],
+      "stations": 9,
+      "overflow": false,
+      "dialog": true,
+      "themes": true,
+      "reduced_motion": true,
+      "external_requests_blocked": true
+    },
+    {
+      "viewport": [
+        768,
+        1024
+      ],
+      "stations": 9,
+      "overflow": false,
+      "dialog": true,
+      "themes": true,
+      "reduced_motion": true,
+      "external_requests_blocked": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "stations": 9,
+      "overflow": false,
+      "dialog": true,
+      "themes": true,
+      "reduced_motion": true,
+      "external_requests_blocked": true
+    },
+    {
+      "viewport": [
+        320,
+        740
+      ],
+      "stations": 9,
+      "overflow": false,
+      "dialog": true,
+      "themes": true,
+      "reduced_motion": true,
+      "external_requests_blocked": true
+    },
+    {
+      "browser_owned_worker_recovery": "VERIFIED",
+      "unauthorized_recovery": "DENIED"
+    },
+    {
+      "browser_ledger_and_readable_exports": "VERIFIED"
+    },
+    {
+      "scenario_controls": "VERIFIED",
+      "thermal_inspector": "VERIFIED"
+    }
+  ],
+  "errors": [],
+  "external": []
+}

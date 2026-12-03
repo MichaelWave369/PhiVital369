@@ -1,0 +1,11 @@
+{
+  "format": "SHA256 of UTF-8 CLI JSON plus LF",
+  "seed": 369,
+  "hashes": {
+    "healthy_active": "397afe1c4e13b68035100bd8461bb20244ed75937fbc8d75553bf34134ea0490",
+    "healthy_idle": "4b45777d21622c28cfe78f3c53aa291130a4f4c2ed6828c742587aacbb3b099c",
+    "thermal": "b1120d1ba68a47ecd12d5d7d24794f8b936ba18dffe10f729993bf9e6054c06b",
+    "forged": "d3b1e8bd7fb49bc7329d10effbc938ed1d48964b24948d264957f5dbb9910e5a",
+    "partition": "124d38ba6c77c47806bce07c5c70b3f60720b0bf4fadd7f5e39b3201d1f1996d"
+  }
+}

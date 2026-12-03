@@ -1,0 +1,18 @@
+{
+  "architecture": "x86_64",
+  "gpu": "OPT_IN_ONLY",
+  "host": {
+    "cpu_percent": null,
+    "evidence_class": "OBSERVED",
+    "memory_available_bytes": 6785761280,
+    "memory_total_bytes": 10451398656,
+    "own_pid": 1950,
+    "own_process_memory_bytes": 3149824,
+    "source": "sysinfo-os-readonly"
+  },
+  "network": "LOOPBACK_ONLY",
+  "offline": "EMBEDDED_ASSETS",
+  "os": "linux",
+  "physical_authority": "NONE",
+  "version": "0.1.0-rc.1"
+}
