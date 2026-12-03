@@ -2,11 +2,14 @@ use phivital_ledger::{Ledger, DEFAULT_MAX_BYTES};
 use std::{
     fs,
     path::PathBuf,
+    sync::atomic::{AtomicU64, Ordering},
     time::{SystemTime, UNIX_EPOCH},
 };
+static NEXT: AtomicU64 = AtomicU64::new(0);
 fn path() -> PathBuf {
+    let serial = NEXT.fetch_add(1, Ordering::Relaxed);
     std::env::temp_dir().join(format!(
-        "phivital-format-{}-{}.jsonl",
+        "phivital-format-{}-{}-{serial}.jsonl",
         std::process::id(),
         SystemTime::now()
             .duration_since(UNIX_EPOCH)
