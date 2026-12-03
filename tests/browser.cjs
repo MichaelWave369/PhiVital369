@@ -20,6 +20,8 @@ async function api(route,body){const r=await fetch(base+'/api/v1/'+route,{method
   let ready=false;for(let i=0;i<300;i++){try{await api('snapshot');ready=true;break;}catch{if(child.exitCode!==null)throw Error(output);await delay(100);}}assert(ready,'service startup');
   browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),args:['--no-sandbox']});
   fs.mkdirSync('test-results',{recursive:true});
+  await api('entities',{id:'external-layout-boundary',session:'layout-1',version:'1',parent_session:null,kind:'AUTONOMOUS_AGENT',activity:'ACTIVE',workload:'INFERENCE',embodied:false});
+  await api('observations',{schema_version:1,id:'layout-latency-1',evidence_id:'ev-layout-latency-1',entity:'external-layout-boundary',session:'layout-1',vital:'circulatory.latency',metric:'primary',value:1000000000,unit:'ms',timestamp_ms:Date.now(),interval_ms:1000,sequence:1,quality:'GOOD',evidence_class:'SELF_REPORTED',provenance:{source:'layout-fixture',method:'bounded-value-ui-check',reference:'local:synthetic-fixture'},uncertainty:null,applicable:true});
   for(const [width,height] of [[1440,1000],[768,1024],[390,844],[320,740]]){
    const context=await browser.newContext({viewport:{width,height},reducedMotion:'reduce'});
    await context.route('**/*',route=>{const url=new URL(route.request().url());if(url.origin!==base){external.push(url.href);return route.abort();}return route.continue();});
@@ -33,9 +35,12 @@ async function api(route,body){const r=await fetch(base+'/api/v1/'+route,{method
    await page.locator('[data-station="0"]').click();
    await page.locator('[data-vital="cognitive.execution"]').click();assert(await page.locator('dialog').isVisible());await page.keyboard.press('Escape');assert.equal(await page.locator('dialog').isVisible(),false);
    await page.locator('#theme').click();assert.equal(await page.locator('html').getAttribute('data-theme'),'light');await page.locator('#theme').click();
+   await page.locator('#entity').selectOption('external-layout-boundary');
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'maximum legal latency must wrap');
+   await page.locator('#entity').selectOption('arc-369');
    await page.screenshot({path:`test-results/observatory-${width}.png`,fullPage:true});
    await context.setOffline(true);assert(await page.locator('main h1').isVisible());await context.setOffline(false);
-   results.push({viewport:[width,height],stations:9,overflow:false,dialog:true,themes:true,reduced_motion:true,external_requests_blocked:true});await context.close();
+   results.push({viewport:[width,height],stations:9,overflow:false,large_numeric_boundaries:true,dialog:true,themes:true,reduced_motion:true,external_requests_blocked:true});await context.close();
   }
   const context=await browser.newContext({viewport:{width:1280,height:900}});const page=await context.newPage();
   await page.goto(base+'/#key='+key);await page.locator('main h1').waitFor();await page.locator('[data-station="5"]').click();await page.locator('#recovery-action').selectOption('RESTART');
