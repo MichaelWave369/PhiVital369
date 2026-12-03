@@ -42,5 +42,7 @@ fn format_marker_allows_recovery_of_a_torn_first_write() {
         fs::read(l.recovered_tail.as_ref().unwrap()).unwrap(),
         b"{torn first write"
     );
+    // Windows byte-range locks also exclude another reader in this process.
+    drop(l);
     assert!(fs::read(p).unwrap().is_empty());
 }
