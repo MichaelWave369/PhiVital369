@@ -1,0 +1,72 @@
+{
+  "adaptive": {
+    "false_negative": 1,
+    "false_positive": 1,
+    "true_negative": 2,
+    "true_positive": 2
+  },
+  "evidence_class": "SIMULATED",
+  "mad": 1.0,
+  "median": 80.0,
+  "negative_results": [
+    "Both methods miss the startup fault without task instrumentation",
+    "Both methods alert on the designed transient spike",
+    "No superiority or generalization claim from six hand-authored cases"
+  ],
+  "rows": [
+    {
+      "actual_fault": false,
+      "adaptive_alert": false,
+      "case": "high-load-normal",
+      "static_alert": false
+    },
+    {
+      "actual_fault": true,
+      "adaptive_alert": true,
+      "case": "high-load-shift",
+      "static_alert": true
+    },
+    {
+      "actual_fault": true,
+      "adaptive_alert": true,
+      "case": "critical-always",
+      "static_alert": true
+    },
+    {
+      "actual_fault": true,
+      "adaptive_alert": false,
+      "case": "startup-unseen-fault",
+      "static_alert": false
+    },
+    {
+      "actual_fault": false,
+      "adaptive_alert": false,
+      "case": "stationary",
+      "static_alert": false
+    },
+    {
+      "actual_fault": false,
+      "adaptive_alert": true,
+      "case": "transient-spike",
+      "static_alert": true
+    }
+  ],
+  "schema_version": 1,
+  "seed": 369,
+  "static": {
+    "false_negative": 1,
+    "false_positive": 1,
+    "true_negative": 2,
+    "true_positive": 2
+  },
+  "training": [
+    78.0,
+    80.0,
+    82.0,
+    79.0,
+    81.0,
+    80.0,
+    79.0,
+    81.0
+  ]
+}

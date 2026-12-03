@@ -1,0 +1,326 @@
+[
+  {
+    "schema_version": 1,
+    "adapter": "phios",
+    "observation": {
+      "schema_version": 1,
+      "id": "vessel-lab-cognitive.execution-12",
+      "evidence_id": "ev-vessel-lab-cognitive.execution-12",
+      "entity": "vessel-lab",
+      "session": "session-1",
+      "vital": "cognitive.execution",
+      "metric": "primary",
+      "value": 1.0,
+      "unit": "events",
+      "timestamp_ms": 1796334012000,
+      "interval_ms": 1000,
+      "sequence": 12,
+      "quality": "GOOD",
+      "evidence_class": "SIMULATED",
+      "provenance": {
+        "source": "simulator",
+        "method": "seeded-fixture-v1",
+        "reference": "local:runtime"
+      },
+      "uncertainty": null,
+      "applicable": true
+    }
+  },
+  {
+    "schema_version": 1,
+    "adapter": "phikernel",
+    "observation": {
+      "schema_version": 1,
+      "id": "vessel-lab-cognitive.execution-12",
+      "evidence_id": "ev-vessel-lab-cognitive.execution-12",
+      "entity": "vessel-lab",
+      "session": "session-1",
+      "vital": "cognitive.execution",
+      "metric": "primary",
+      "value": 1.0,
+      "unit": "events",
+      "timestamp_ms": 1796334012000,
+      "interval_ms": 1000,
+      "sequence": 12,
+      "quality": "GOOD",
+      "evidence_class": "SIMULATED",
+      "provenance": {
+        "source": "simulator",
+        "method": "seeded-fixture-v1",
+        "reference": "local:runtime"
+      },
+      "uncertainty": null,
+      "applicable": true
+    }
+  },
+  {
+    "schema_version": 1,
+    "adapter": "phigenesis",
+    "observation": {
+      "schema_version": 1,
+      "id": "vessel-lab-cognitive.execution-12",
+      "evidence_id": "ev-vessel-lab-cognitive.execution-12",
+      "entity": "vessel-lab",
+      "session": "session-1",
+      "vital": "cognitive.execution",
+      "metric": "primary",
+      "value": 1.0,
+      "unit": "events",
+      "timestamp_ms": 1796334012000,
+      "interval_ms": 1000,
+      "sequence": 12,
+      "quality": "GOOD",
+      "evidence_class": "SIMULATED",
+      "provenance": {
+        "source": "simulator",
+        "method": "seeded-fixture-v1",
+        "reference": "local:runtime"
+      },
+      "uncertainty": null,
+      "applicable": true
+    }
+  },
+  {
+    "schema_version": 1,
+    "adapter": "phimemory9",
+    "observation": {
+      "schema_version": 1,
+      "id": "vessel-lab-cognitive.execution-12",
+      "evidence_id": "ev-vessel-lab-cognitive.execution-12",
+      "entity": "vessel-lab",
+      "session": "session-1",
+      "vital": "cognitive.execution",
+      "metric": "primary",
+      "value": 1.0,
+      "unit": "events",
+      "timestamp_ms": 1796334012000,
+      "interval_ms": 1000,
+      "sequence": 12,
+      "quality": "GOOD",
+      "evidence_class": "SIMULATED",
+      "provenance": {
+        "source": "simulator",
+        "method": "seeded-fixture-v1",
+        "reference": "local:runtime"
+      },
+      "uncertainty": null,
+      "applicable": true
+    }
+  },
+  {
+    "schema_version": 1,
+    "adapter": "agentora",
+    "observation": {
+      "schema_version": 1,
+      "id": "vessel-lab-cognitive.execution-12",
+      "evidence_id": "ev-vessel-lab-cognitive.execution-12",
+      "entity": "vessel-lab",
+      "session": "session-1",
+      "vital": "cognitive.execution",
+      "metric": "primary",
+      "value": 1.0,
+      "unit": "events",
+      "timestamp_ms": 1796334012000,
+      "interval_ms": 1000,
+      "sequence": 12,
+      "quality": "GOOD",
+      "evidence_class": "SIMULATED",
+      "provenance": {
+        "source": "simulator",
+        "method": "seeded-fixture-v1",
+        "reference": "local:runtime"
+      },
+      "uncertainty": null,
+      "applicable": true
+    }
+  },
+  {
+    "schema_version": 1,
+    "adapter": "phisemantics",
+    "observation": {
+      "schema_version": 1,
+      "id": "vessel-lab-cognitive.execution-12",
+      "evidence_id": "ev-vessel-lab-cognitive.execution-12",
+      "entity": "vessel-lab",
+      "session": "session-1",
+      "vital": "cognitive.execution",
+      "metric": "primary",
+      "value": 1.0,
+      "unit": "events",
+      "timestamp_ms": 1796334012000,
+      "interval_ms": 1000,
+      "sequence": 12,
+      "quality": "GOOD",
+      "evidence_class": "SIMULATED",
+      "provenance": {
+        "source": "simulator",
+        "method": "seeded-fixture-v1",
+        "reference": "local:runtime"
+      },
+      "uncertainty": null,
+      "applicable": true
+    }
+  },
+  {
+    "schema_version": 1,
+    "adapter": "phidote",
+    "observation": {
+      "schema_version": 1,
+      "id": "vessel-lab-cognitive.execution-12",
+      "evidence_id": "ev-vessel-lab-cognitive.execution-12",
+      "entity": "vessel-lab",
+      "session": "session-1",
+      "vital": "cognitive.execution",
+      "metric": "primary",
+      "value": 1.0,
+      "unit": "events",
+      "timestamp_ms": 1796334012000,
+      "interval_ms": 1000,
+      "sequence": 12,
+      "quality": "GOOD",
+      "evidence_class": "SIMULATED",
+      "provenance": {
+        "source": "simulator",
+        "method": "seeded-fixture-v1",
+        "reference": "local:runtime"
+      },
+      "uncertainty": null,
+      "applicable": true
+    }
+  },
+  {
+    "schema_version": 1,
+    "adapter": "phigpu",
+    "observation": {
+      "schema_version": 1,
+      "id": "vessel-lab-cognitive.execution-12",
+      "evidence_id": "ev-vessel-lab-cognitive.execution-12",
+      "entity": "vessel-lab",
+      "session": "session-1",
+      "vital": "cognitive.execution",
+      "metric": "primary",
+      "value": 1.0,
+      "unit": "events",
+      "timestamp_ms": 1796334012000,
+      "interval_ms": 1000,
+      "sequence": 12,
+      "quality": "GOOD",
+      "evidence_class": "SIMULATED",
+      "provenance": {
+        "source": "simulator",
+        "method": "seeded-fixture-v1",
+        "reference": "local:runtime"
+      },
+      "uncertainty": null,
+      "applicable": true
+    }
+  },
+  {
+    "schema_version": 1,
+    "adapter": "phb-joyvein",
+    "observation": {
+      "schema_version": 1,
+      "id": "vessel-lab-cognitive.execution-12",
+      "evidence_id": "ev-vessel-lab-cognitive.execution-12",
+      "entity": "vessel-lab",
+      "session": "session-1",
+      "vital": "cognitive.execution",
+      "metric": "primary",
+      "value": 1.0,
+      "unit": "events",
+      "timestamp_ms": 1796334012000,
+      "interval_ms": 1000,
+      "sequence": 12,
+      "quality": "GOOD",
+      "evidence_class": "SIMULATED",
+      "provenance": {
+        "source": "simulator",
+        "method": "seeded-fixture-v1",
+        "reference": "local:runtime"
+      },
+      "uncertainty": null,
+      "applicable": true
+    }
+  },
+  {
+    "schema_version": 1,
+    "adapter": "vibe",
+    "observation": {
+      "schema_version": 1,
+      "id": "vessel-lab-cognitive.execution-12",
+      "evidence_id": "ev-vessel-lab-cognitive.execution-12",
+      "entity": "vessel-lab",
+      "session": "session-1",
+      "vital": "cognitive.execution",
+      "metric": "primary",
+      "value": 1.0,
+      "unit": "events",
+      "timestamp_ms": 1796334012000,
+      "interval_ms": 1000,
+      "sequence": 12,
+      "quality": "GOOD",
+      "evidence_class": "SIMULATED",
+      "provenance": {
+        "source": "simulator",
+        "method": "seeded-fixture-v1",
+        "reference": "local:runtime"
+      },
+      "uncertainty": null,
+      "applicable": true
+    }
+  },
+  {
+    "schema_version": 1,
+    "adapter": "generic-process",
+    "observation": {
+      "schema_version": 1,
+      "id": "vessel-lab-cognitive.execution-12",
+      "evidence_id": "ev-vessel-lab-cognitive.execution-12",
+      "entity": "vessel-lab",
+      "session": "session-1",
+      "vital": "cognitive.execution",
+      "metric": "primary",
+      "value": 1.0,
+      "unit": "events",
+      "timestamp_ms": 1796334012000,
+      "interval_ms": 1000,
+      "sequence": 12,
+      "quality": "GOOD",
+      "evidence_class": "SIMULATED",
+      "provenance": {
+        "source": "simulator",
+        "method": "seeded-fixture-v1",
+        "reference": "local:runtime"
+      },
+      "uncertainty": null,
+      "applicable": true
+    }
+  },
+  {
+    "schema_version": 1,
+    "adapter": "generic-provider",
+    "observation": {
+      "schema_version": 1,
+      "id": "vessel-lab-cognitive.execution-12",
+      "evidence_id": "ev-vessel-lab-cognitive.execution-12",
+      "entity": "vessel-lab",
+      "session": "session-1",
+      "vital": "cognitive.execution",
+      "metric": "primary",
+      "value": 1.0,
+      "unit": "events",
+      "timestamp_ms": 1796334012000,
+      "interval_ms": 1000,
+      "sequence": 12,
+      "quality": "GOOD",
+      "evidence_class": "SIMULATED",
+      "provenance": {
+        "source": "simulator",
+        "method": "seeded-fixture-v1",
+        "reference": "local:runtime"
+      },
+      "uncertainty": null,
+      "applicable": true
+    }
+  }
+]

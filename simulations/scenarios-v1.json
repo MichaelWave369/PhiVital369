@@ -1,0 +1,118 @@
+[
+  {
+    "id": "healthy_active",
+    "seed": 369
+  },
+  {
+    "id": "healthy_idle",
+    "seed": 369
+  },
+  {
+    "id": "waiting",
+    "seed": 369
+  },
+  {
+    "id": "suspended",
+    "seed": 369
+  },
+  {
+    "id": "stalled",
+    "seed": 369
+  },
+  {
+    "id": "looping",
+    "seed": 369
+  },
+  {
+    "id": "context_loss",
+    "seed": 369
+  },
+  {
+    "id": "memory_corruption",
+    "seed": 369
+  },
+  {
+    "id": "identity_break",
+    "seed": 369
+  },
+  {
+    "id": "exhaustion",
+    "seed": 369
+  },
+  {
+    "id": "dependency_outage",
+    "seed": 369
+  },
+  {
+    "id": "partition",
+    "seed": 369
+  },
+  {
+    "id": "delayed",
+    "seed": 369
+  },
+  {
+    "id": "duplicate",
+    "seed": 369
+  },
+  {
+    "id": "out_of_order",
+    "seed": 369
+  },
+  {
+    "id": "conflicting",
+    "seed": 369
+  },
+  {
+    "id": "clock_rollback",
+    "seed": 369
+  },
+  {
+    "id": "forged",
+    "seed": 369
+  },
+  {
+    "id": "untrusted_payload",
+    "seed": 369
+  },
+  {
+    "id": "oversized",
+    "seed": 369
+  },
+  {
+    "id": "baseline_poisoning",
+    "seed": 369
+  },
+  {
+    "id": "unauthorized_recovery",
+    "seed": 369
+  },
+  {
+    "id": "expired_authorization",
+    "seed": 369
+  },
+  {
+    "id": "repeated_recovery_failure",
+    "seed": 369
+  },
+  {
+    "id": "observer_failure",
+    "seed": 369
+  },
+  {
+    "id": "interrupted_persistence",
+    "seed": 369
+  },
+  {
+    "id": "cascading",
+    "seed": 369
+  },
+  {
+    "id": "thermal",
+    "seed": 369
+  },
+  {
+    "id": "reflex_loss",
+    "seed": 369
+  }
+]
