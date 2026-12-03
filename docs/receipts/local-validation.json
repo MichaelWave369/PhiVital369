@@ -15,7 +15,7 @@
         "--check"
       ],
       "return_code": 0,
-      "seconds": 0.217,
+      "seconds": 0.323,
       "log": "local-format.log",
       "status": "PASS"
     },
@@ -28,10 +28,10 @@
         "--locked"
       ],
       "return_code": 0,
-      "seconds": 5.824,
+      "seconds": 14.882,
       "log": "local-rust-tests.log",
       "status": "PASS",
-      "tests_passed": 46
+      "tests_passed": 47
     },
     {
       "name": "clippy",
@@ -46,7 +46,7 @@
         "warnings"
       ],
       "return_code": 0,
-      "seconds": 0.951,
+      "seconds": 7.983,
       "log": "local-clippy.log",
       "status": "PASS"
     },
@@ -58,7 +58,7 @@
         "--locked"
       ],
       "return_code": 0,
-      "seconds": 2.235,
+      "seconds": 6.408,
       "log": "local-debug-build.log",
       "status": "PASS"
     },
@@ -76,10 +76,10 @@
         "-v"
       ],
       "return_code": 0,
-      "seconds": 24.34,
+      "seconds": 28.19,
       "log": "local-system-tests.log",
       "status": "PASS",
-      "tests_executed": 10
+      "tests_executed": 14
     },
     {
       "name": "browser",
@@ -88,7 +88,7 @@
         "tests/browser.cjs"
       ],
       "return_code": 0,
-      "seconds": 8.815,
+      "seconds": 10.653,
       "log": "local-browser.log",
       "status": "PASS"
     },
@@ -99,7 +99,7 @@
         "scripts/check_docs.py"
       ],
       "return_code": 0,
-      "seconds": 0.045,
+      "seconds": 0.049,
       "log": "local-docs.log",
       "status": "PASS"
     },
@@ -112,7 +112,7 @@
         "warnings"
       ],
       "return_code": 0,
-      "seconds": 11.661,
+      "seconds": 12.221,
       "log": "local-strict-cargo-audit.log",
       "status": "PASS"
     },
@@ -124,7 +124,7 @@
         "--audit-level=low"
       ],
       "return_code": 0,
-      "seconds": 5.637,
+      "seconds": 3.949,
       "log": "local-npm-audit.log",
       "status": "PASS"
     },
@@ -137,7 +137,7 @@
         "--locked"
       ],
       "return_code": 0,
-      "seconds": 13.622,
+      "seconds": 20.634,
       "log": "local-release-build.log",
       "status": "PASS"
     },
@@ -151,7 +151,7 @@
         "--offline"
       ],
       "return_code": 0,
-      "seconds": 0.1,
+      "seconds": 0.142,
       "log": "local-offline-release-build.log",
       "status": "PASS"
     },
@@ -174,7 +174,7 @@
         "scripts/package.py"
       ],
       "return_code": 0,
-      "seconds": 0.345,
+      "seconds": 0.412,
       "log": "local-package.log",
       "status": "PASS"
     }

@@ -24,6 +24,12 @@ The application does not use the implicated raw-FD constructors directly, but th
 dependency was updated rather than leaving the informational unsoundness warning.
 No advisory ignore list is configured. CI runs `cargo audit --deny warnings`.
 
+## Native CI findings
+
+The first published run exposed Windows append-handle truncation permissions, a platform-font tablet overflow and a cold-start hash failure. The numeric failure was reproduced locally with 1,024 finite ratios before enabling `serde_json` float-roundtrip parsing; hash verification remains strict. Windows uses an exclusively locked read/write handle and explicitly seeks to the end before every append. Responsive tests retain their exact no-overflow assertion. The retired macOS 14 label was replaced with supported macOS 15.
+
+GitHub reported that its dependency graph was disabled. The replacement review is executable and offline: it compares lockfile changes, refuses unpinned direct dependencies, changed immutable checksums, missing integrity and unapproved registry origins. Strict Cargo/Node vulnerability audits remain separate mandatory jobs. This does not claim that GitHub's hosted dependency graph became enabled. [Initial CI evidence](receipts/initial-ci-findings.json) remains preserved.
+
 ## Reviewed attack surfaces
 
 Telemetry entry points use a 64 KiB limit, typed records and bounded arrays/identifiers.

@@ -1,7 +1,13 @@
+   Compiling serde_json v1.0.145
+   Compiling phivital-core v0.1.0-rc.1 (/workspace/scratch/84fba2810a97/PhiVital369/crates/phivital-core)
+   Compiling axum v0.8.6
+   Compiling phivital-engine v0.1.0-rc.1 (/workspace/scratch/84fba2810a97/PhiVital369/crates/phivital-engine)
    Compiling phivital-ledger v0.1.0-rc.1 (/workspace/scratch/84fba2810a97/PhiVital369/crates/phivital-ledger)
+   Compiling phivital-lab v0.1.0-rc.1 (/workspace/scratch/84fba2810a97/PhiVital369/crates/phivital-lab)
+   Compiling phivital-adapters v0.1.0-rc.1 (/workspace/scratch/84fba2810a97/PhiVital369/crates/phivital-adapters)
    Compiling phivital-app v0.1.0-rc.1 (/workspace/scratch/84fba2810a97/PhiVital369/crates/phivital-app)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.06s
-     Running unittests src/lib.rs (target/debug/deps/phivital_adapters-4227171f182fd743)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 10.07s
+     Running unittests src/lib.rs (target/debug/deps/phivital_adapters-c071828b1d1742ae)
 
 running 4 tests
 test tests::prometheus_never_fills_missing_with_zero ... ok
@@ -11,13 +17,13 @@ test tests::all_adapter_contracts_roundtrip_and_reject_commands ... ok
 
 test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 
-     Running unittests src/main.rs (target/debug/deps/phivital-bccf96f104f57f57)
+     Running unittests src/main.rs (target/debug/deps/phivital-71e43cb571d1c4c3)
 
 running 0 tests
 
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 
-     Running unittests src/lib.rs (target/debug/deps/phivital_core-c596ca7c6d8a2fed)
+     Running unittests src/lib.rs (target/debug/deps/phivital_core-31acc3da86f0d294)
 
 running 6 tests
 test tests::activity_is_not_health ... ok
@@ -27,44 +33,44 @@ test tests::contracts_cover_all_domains ... ok
 test tests::numeric_and_identifier_fuzz_domains ... ok
 test tests::every_family_round_trips_and_rejects_wrong_units ... ok
 
-test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 
-     Running unittests src/lib.rs (target/debug/deps/phivital_engine-7f64873ef2bc7da4)
+     Running unittests src/lib.rs (target/debug/deps/phivital_engine-92885bad0134990d)
 
 running 16 tests
-test policy::tests::deny_by_default_and_diagnosis_is_not_permission ... ok
-test policy::tests::all_actions_have_data_only_proposals ... ok
-test policy::tests::expiry_scope_allowlist_and_physical_boundaries ... ok
-test circulation::tests::stale_and_clock ... ok
-test policy::tests::idempotency_cooldown_limits_and_dry_run ... ok
-test circulation::tests::partition_reconnect_and_reflex_isolation ... ok
 test circulation::tests::loss_duplicates_and_reordering ... ok
+test policy::tests::expiry_scope_allowlist_and_physical_boundaries ... ok
+test circulation::tests::partition_reconnect_and_reflex_isolation ... ok
+test policy::tests::idempotency_cooldown_limits_and_dry_run ... ok
+test circulation::tests::stale_and_clock ... ok
+test tests::baseline_never_normalizes_critical_or_self_report ... ok
+test policy::tests::all_actions_have_data_only_proposals ... ok
+test policy::tests::deny_by_default_and_diagnosis_is_not_permission ... ok
 test tests::debounce_hysteresis ... ok
 test tests::bounds_and_unknown_channels ... ok
 test tests::replay_and_clock_rollback_rejected ... ok
 test tests::conflicting_witnesses_preserve_critical ... ok
 test tests::self_report_cannot_clear_observer_or_forge_provenance_class ... ok
-test tests::baseline_version_and_workload_scope ... ok
 test tests::no_false_stall_for_rest_or_waiting ... ok
-test tests::baseline_never_normalizes_critical_or_self_report ... ok
+test tests::baseline_version_and_workload_scope ... ok
 test tests::all_families_have_testable_critical_and_nominal_examples ... ok
 
-test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
 
-     Running tests/regressions.rs (target/debug/deps/regressions-bdc6633e7e80ac1f)
+     Running tests/regressions.rs (target/debug/deps/regressions-88376ab607188f6a)
 
 running 7 tests
 test all_81_entity_workload_combinations_preserve_critical_thresholds ... ok
-test recovery_band_is_reachable_for_bounded_ratio_metrics ... ok
 test parallel_subsystem_incidents_have_distinct_identities ... ok
+test recovery_band_is_reachable_for_bounded_ratio_metrics ... ok
 test workload_profile_does_not_create_hysteresis_from_a_nominal_latency ... ok
 test warning_debounce_and_recovery_hysteresis_use_real_history ... ok
 test auxiliary_faults_affect_the_family_without_replacing_primary_values ... ok
 test identity_replay_guard_survives_observation_window_eviction ... ok
 
-test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.36s
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.49s
 
-     Running unittests src/lib.rs (target/debug/deps/phivital_lab-21a97e7bb73dd4d6)
+     Running unittests src/lib.rs (target/debug/deps/phivital_lab-8e6e0bf753ca4d40)
 
 running 5 tests
 test tests::benchmark_reports_negative_results ... ok
@@ -73,21 +79,28 @@ test tests::negative_controls_preserve_rest ... ok
 test tests::deterministic_seeded_replay_is_byte_identical ... ok
 test tests::every_adversarial_family_meets_its_ground_truth ... ok
 
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.78s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.39s
 
-     Running unittests src/lib.rs (target/debug/deps/phivital_ledger-780d4117c2154b87)
+     Running unittests src/lib.rs (target/debug/deps/phivital_ledger-77c176ebd8ca2337)
 
 running 6 tests
-test tests::every_layer_keeps_independent_provenance ... ok
-test tests::interrupted_tail_preserved_and_second_writer_denied ... ok
 test tests::complete_corruption_is_never_truncated ... ok
-test tests::tampering_and_truncated_export_fail ... ok
 test tests::coldstart_roundtrip_and_replay ... ok
+test tests::interrupted_tail_preserved_and_second_writer_denied ... ok
+test tests::tampering_and_truncated_export_fail ... ok
+test tests::every_layer_keeps_independent_provenance ... ok
 test tests::cap_denies_before_mutating_history ... ok
 
-test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 
-     Running tests/ownership.rs (target/debug/deps/ownership-5ff5fc91ee8b9ec5)
+     Running tests/numeric.rs (target/debug/deps/numeric-18cb89210545e049)
+
+running 1 test
+test arbitrary_budget_ratios_preserve_integrity_after_json_roundtrip ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+
+     Running tests/ownership.rs (target/debug/deps/ownership-2a5648b4d83ececd)
 
 running 2 tests
 test unknown_unterminated_user_file_is_never_salvaged_as_our_history ... ok

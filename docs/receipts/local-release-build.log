@@ -1,3 +1,9 @@
+   Compiling serde_json v1.0.145
+   Compiling phivital-core v0.1.0-rc.1 (/workspace/scratch/84fba2810a97/PhiVital369/crates/phivital-core)
+   Compiling axum v0.8.6
+   Compiling phivital-engine v0.1.0-rc.1 (/workspace/scratch/84fba2810a97/PhiVital369/crates/phivital-engine)
+   Compiling phivital-adapters v0.1.0-rc.1 (/workspace/scratch/84fba2810a97/PhiVital369/crates/phivital-adapters)
    Compiling phivital-ledger v0.1.0-rc.1 (/workspace/scratch/84fba2810a97/PhiVital369/crates/phivital-ledger)
+   Compiling phivital-lab v0.1.0-rc.1 (/workspace/scratch/84fba2810a97/PhiVital369/crates/phivital-lab)
    Compiling phivital-app v0.1.0-rc.1 (/workspace/scratch/84fba2810a97/PhiVital369/crates/phivital-app)
-    Finished `release` profile [optimized] target(s) in 13.56s
+    Finished `release` profile [optimized] target(s) in 20.56s

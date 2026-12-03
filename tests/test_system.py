@@ -20,7 +20,10 @@ INGEST_KEY = "phivital-ingest-test-369-00000000000000"
 
 
 def cli(*args, check=True):
-    return subprocess.run([str(BINARY), *map(str, args)], capture_output=True, text=True, check=check, timeout=60)
+    result=subprocess.run([str(BINARY), *map(str,args)],capture_output=True,text=True,check=False,timeout=60)
+    if check and result.returncode:
+        raise AssertionError(f"CLI failed ({result.returncode}): {args}\n{result.stderr}")
+    return result
 
 
 class Service:

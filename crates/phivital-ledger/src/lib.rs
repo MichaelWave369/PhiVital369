@@ -7,7 +7,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use std::{
     fs::{self, File, OpenOptions},
-    io::{Read, Write},
+    io::{Read, Seek, SeekFrom, Write},
     path::{Path, PathBuf},
 };
 pub const DEFAULT_MAX_BYTES: u64 = 32 * 1024 * 1024;
@@ -105,7 +105,7 @@ impl Ledger {
             .create(true)
             .truncate(false)
             .read(true)
-            .append(true)
+            .write(true)
             .open(path)
             .map_err(|e| e.to_string())?;
         file.try_lock_exclusive()
@@ -223,6 +223,9 @@ impl Ledger {
                 "retention cap reached: export/rotate explicitly; ingestion stopped".into(),
             );
         }
+        self.file
+            .seek(SeekFrom::End(0))
+            .map_err(|e| e.to_string())?;
         if let Err(e) = self
             .file
             .write_all(&buffer)

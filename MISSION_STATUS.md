@@ -33,7 +33,7 @@ founder-machine installation, merge or auto-merge is authorized by this candidat
 
 ## Validation and blockers
 
-Final local suite: **46 Rust tests and 10 executable/API tests passed**, with no skipped tests. Chromium passed all nine stations at four viewports, real recovery/scenario controls and both export formats. Formatting, strict Clippy, strict Cargo/Node audits, release/offline builds, launcher and extracted-package smoke checks passed.
+Final local suite: **47 Rust tests and 14 executable/API/dependency-review tests passed**, with no skipped tests. Chromium passed all nine stations at four viewports, real recovery/scenario controls and both export formats. Formatting, strict Clippy, strict Cargo/Node audits, release/offline builds, launcher and extracted-package smoke checks passed.
 
 Initial Rust core run: 37 tests passed. First Python end-to-end run: eight tests
 passed. Chromium subsequently exercised four viewports and real recovery. These

@@ -1,3 +1,7 @@
+test_existing_checksum_cannot_change (test_dependency_review.DependencyReview.test_existing_checksum_cannot_change) ... ok
+test_new_exact_pins_are_reported (test_dependency_review.DependencyReview.test_new_exact_pins_are_reported) ... ok
+test_unapproved_registry_is_refused (test_dependency_review.DependencyReview.test_unapproved_registry_is_refused) ... ok
+test_unpinned_direct_dependency_is_refused (test_dependency_review.DependencyReview.test_unpinned_direct_dependency_is_refused) ... ok
 test_all_27_contracts_match_versioned_schema (test_system.SystemAcceptance.test_all_27_contracts_match_versioned_schema) ... ok
 test_auth_origin_limits_and_reserved_identity (test_system.SystemAcceptance.test_auth_origin_limits_and_reserved_identity) ... ok
 test_baseline_reset_recalibration_and_replay (test_system.SystemAcceptance.test_baseline_reset_recalibration_and_replay) ... ok
@@ -10,6 +14,6 @@ test_seeded_scenarios_and_benchmark_negative_results (test_system.SystemAcceptan
 test_self_report_cannot_claim_observer_evidence (test_system.SystemAcceptance.test_self_report_cannot_claim_observer_evidence) ... ok
 
 ----------------------------------------------------------------------
-Ran 10 tests in 24.158s
+Ran 14 tests in 27.992s
 
 OK
