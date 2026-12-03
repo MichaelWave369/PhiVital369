@@ -20,7 +20,7 @@ distinguishes software verification from partial verification and native deferra
 No companion repository changed. No public deployment, package-registry release,
 founder-machine installation, merge or auto-merge is authorized by this candidate.
 
-## Milestone history
+## Milestone history · locally prepared commits
 
 - `1979652`: typed physiology contracts and specification freeze.
 - `7f86118`: circulation, diagnosis, baselines and independent permission policy.
@@ -29,7 +29,7 @@ founder-machine installation, merge or auto-merge is authorized by this candidat
 - `a4cb74d`: local service, real disposable workers and nine-station Observatory.
 - Subsequent hardening preserves the idle negative control, fixes sequence refresh,
   binds idempotency, prevents identity reuse after window eviction and upgrades Tokio
-  after a real RustSec warning. Exact final history is the review branch's commit log.
+  after a real RustSec warning. Connected publication uses different commit SHAs while preserving identical file trees. The local-to-published mapping and exact final history are recorded in the draft PR and founder receipt.
 
 ## Validation and blockers
 
