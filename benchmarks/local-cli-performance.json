@@ -1,0 +1,17 @@
+{
+  "scope": "Full release CLI simulation plus JSON serialization; shared environment, no throughput generalization",
+  "platform": "Linux",
+  "architecture": "x86_64",
+  "scenario": "thermal",
+  "seed": 369,
+  "synthetic_observations_per_run": 972,
+  "rounds_seconds": [
+    0.03190045200062741,
+    0.04508955499932199,
+    0.039188703000036185,
+    0.03060216100038815,
+    0.027312924999932875
+  ],
+  "median_seconds": 0.03190045200062741,
+  "minimum_seconds": 0.027312924999932875
+}

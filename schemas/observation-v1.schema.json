@@ -1,0 +1,893 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://phivital369.local/schemas/observation-v1.schema.json",
+  "title": "PhiVital observation v1 (data only)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "evidence_id",
+    "entity",
+    "session",
+    "vital",
+    "metric",
+    "value",
+    "unit",
+    "timestamp_ms",
+    "interval_ms",
+    "sequence",
+    "quality",
+    "evidence_class",
+    "provenance",
+    "uncertainty",
+    "applicable"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.:\\-]{1,96}$",
+      "maxLength": 96
+    },
+    "evidence_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.:\\-]{1,96}$",
+      "maxLength": 96
+    },
+    "entity": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.:\\-]{1,96}$",
+      "maxLength": 96
+    },
+    "session": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.:\\-]{1,96}$",
+      "maxLength": 96
+    },
+    "vital": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.:\\-]{1,96}$",
+      "maxLength": 96
+    },
+    "metric": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.:\\-]{1,96}$",
+      "maxLength": 96
+    },
+    "value": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "unit": {
+      "type": "string",
+      "maxLength": 20
+    },
+    "timestamp_ms": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 18446744073709551615
+    },
+    "interval_ms": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 86400000
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 18446744073709551615
+    },
+    "quality": {
+      "enum": [
+        "GOOD",
+        "MISSING",
+        "STALE",
+        "CONFLICTING",
+        "UNSUPPORTED",
+        "UNVERIFIED",
+        "INVALID",
+        "CLOCK_DISCONTINUITY"
+      ]
+    },
+    "evidence_class": {
+      "enum": [
+        "SIMULATED",
+        "SELF_REPORTED",
+        "OBSERVED",
+        "BENCH_MEASURED",
+        "RUNTIME_VERIFIED",
+        "UNKNOWN"
+      ]
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "method",
+        "reference"
+      ],
+      "properties": {
+        "source": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:\\-]{1,96}$",
+          "maxLength": 96
+        },
+        "method": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[^\\x00-\\x1f\\x7f]*$"
+        },
+        "reference": {
+          "type": "string",
+          "maxLength": 256,
+          "pattern": "^[^\\x00-\\x1f\\x7f]*$"
+        }
+      }
+    },
+    "uncertainty": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "applicable": {
+      "type": "boolean"
+    }
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "vital": {
+          "const": "cognitive.execution"
+        },
+        "metric": {
+          "const": "primary"
+        },
+        "unit": {
+          "const": "events"
+        },
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0.0,
+          "maximum": 1000000.0
+        }
+      }
+    },
+    {
+      "properties": {
+        "vital": {
+          "const": "cognitive.execution"
+        },
+        "metric": {
+          "const": "tool_response"
+        },
+        "unit": {
+          "const": "ratio"
+        },
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0
+        }
+      }
+    },
+    {
+      "properties": {
+        "vital": {
+          "const": "cognitive.context"
+        },
+        "metric": {
+          "const": "primary"
+        },
+        "unit": {
+          "const": "ratio"
+        },
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0
+        }
+      }
+    },
+    {
+      "properties": {
+        "vital": {
+          "const": "cognitive.validation"
+        },
+        "metric": {
+          "const": "primary"
+        },
+        "unit": {
+          "const": "ratio"
+        },
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0
+        }
+      }
+    },
+    {
+      "properties": {
+        "vital": {
+          "const": "cognitive.memory"
+        },
+        "metric": {
+          "const": "primary"
+        },
+        "unit": {
+          "const": "ratio"
+        },
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0
+        }
+      }
+    },
+    {
+      "properties": {
+        "vital": {
+          "const": "cognitive.memory"
+        },
+        "metric": {
+          "const": "fragmentation"
+        },
+        "unit": {
+          "const": "ratio"
+        },
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0
+        }
+      }
+    },
+    {
+      "properties": {
+        "vital": {
+          "const": "cognitive.objective"
+        },
+        "metric": {
+          "const": "primary"
+        },
+        "unit": {
+          "const": "ratio"
+        },
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0
+        }
+      }
+    },
+    {
+      "properties": {
+        "vital": {
+          "const": "cognitive.identity"
+        },
+        "metric": {
+          "const": "primary"
+        },
+        "unit": {
+          "const": "ratio"
+        },
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0
+        }
+      }
+    },
+    {
+      "properties": {
+        "vital": {
+          "const": "cognitive.loops"
+        },
+        "metric": {
+          "const": "primary"
+        },
+        "unit": {
+          "const": "count"
+        },
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0.0,
+          "maximum": 1000000.0
+        }
+      }
+    },
+    {
+      "properties": {
+        "vital": {
+          "const": "cognitive.reserves"
+        },
+        "metric": {
+          "const": "primary"
+        },
+        "unit": {
+          "const": "ratio"
+        },
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0
+        }
+      }
+    },
+    {
+      "properties": {
+        "vital": {
+          "const": "cognitive.reserves"
+        },
+        "metric": {
+          "const": "memory_available"
+        },
+        "unit": {
+          "const": "bytes"
+        },
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0.0,
+          "maximum": 1e+18
+        }
+      }
+    },
+    {
+      "properties": {
+        "vital": {
+          "const": "cognitive.reserves"
+        },
+        "metric": {
+          "const": "process_memory"
+        },
+        "unit": {
+          "const": "bytes"
+        },
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0.0,
+          "maximum": 1e+18
+        }
+      }
+    },
+    {
+      "properties": {
+        "vital": {
+          "const": "cognitive.reserves"
+        },
+        "metric": {
+          "const": "cpu_usage"
+        },
+        "unit": {
+          "const": "percent"
+        },
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0.0,
+          "maximum": 100000.0
+        }
+      }
+    },
+    {
+      "properties": {
+        "vital": {
+          "const": "cognitive.defense"
+        },
+        "metric": {
+          "const": "primary"
+        },
+        "unit": {
+          "const": "count"
+        },
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0.0,
+          "maximum": 1000000.0
+        }
+      }
+    },
+    {
+      "properties": {
+        "vital": {
+          "const": "circulatory.latency"
+        },
+        "metric": {
+          "const": "primary"
+        },
+        "unit": {
+          "const": "ms"
+        },
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0.0,
+          "maximum": 1000000000.0
+        }
+      }
+    },
+    {
+      "properties": {
+        "vital": {
+          "const": "circulatory.throughput"
+        },
+        "metric": {
+          "const": "primary"
+        },
+        "unit": {
+          "const": "bytes/s"
+        },
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0.0,
+          "maximum": 1000000000000.0
+        }
+      }
+    },
+    {
+      "properties": {
+        "vital": {
+          "const": "circulatory.integrity"
+        },
+        "metric": {
+          "const": "primary"
+        },
+        "unit": {
+          "const": "ratio"
+        },
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0
+        }
+      }
+    },
+    {
+      "properties": {
+        "vital": {
+          "const": "circulatory.connectivity"
+        },
+        "metric": {
+          "const": "primary"
+        },
+        "unit": {
+          "const": "ratio"
+        },
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0
+        }
+      }
+    },
+    {
+      "properties": {
+        "vital": {
+          "const": "circulatory.connectivity"
+        },
+        "metric": {
+          "const": "dependency_available"
+        },
+        "unit": {
+          "const": "ratio"
+        },
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0
+        }
+      }
+    },
+    {
+      "properties": {
+        "vital": {
+          "const": "circulatory.redundancy"
+        },
+        "metric": {
+          "const": "primary"
+        },
+        "unit": {
+          "const": "count"
+        },
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0.0,
+          "maximum": 1000.0
+        }
+      }
+    },
+    {
+      "properties": {
+        "vital": {
+          "const": "circulatory.coherence"
+        },
+        "metric": {
+          "const": "primary"
+        },
+        "unit": {
+          "const": "ratio"
+        },
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0
+        }
+      }
+    },
+    {
+      "properties": {
+        "vital": {
+          "const": "circulatory.freshness"
+        },
+        "metric": {
+          "const": "primary"
+        },
+        "unit": {
+          "const": "ms"
+        },
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0.0,
+          "maximum": 1000000000.0
+        }
+      }
+    },
+    {
+      "properties": {
+        "vital": {
+          "const": "circulatory.failover"
+        },
+        "metric": {
+          "const": "primary"
+        },
+        "unit": {
+          "const": "ratio"
+        },
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0
+        }
+      }
+    },
+    {
+      "properties": {
+        "vital": {
+          "const": "circulatory.isolation"
+        },
+        "metric": {
+          "const": "primary"
+        },
+        "unit": {
+          "const": "count"
+        },
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0.0,
+          "maximum": 1000000.0
+        }
+      }
+    },
+    {
+      "properties": {
+        "vital": {
+          "const": "physical.power"
+        },
+        "metric": {
+          "const": "primary"
+        },
+        "unit": {
+          "const": "ratio"
+        },
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0
+        }
+      }
+    },
+    {
+      "properties": {
+        "vital": {
+          "const": "physical.voltage"
+        },
+        "metric": {
+          "const": "primary"
+        },
+        "unit": {
+          "const": "ratio"
+        },
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0.0,
+          "maximum": 100.0
+        }
+      }
+    },
+    {
+      "properties": {
+        "vital": {
+          "const": "physical.thermal"
+        },
+        "metric": {
+          "const": "primary"
+        },
+        "unit": {
+          "const": "degC"
+        },
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": -273.15,
+          "maximum": 10000.0
+        }
+      }
+    },
+    {
+      "properties": {
+        "vital": {
+          "const": "physical.structure"
+        },
+        "metric": {
+          "const": "primary"
+        },
+        "unit": {
+          "const": "ratio"
+        },
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0
+        }
+      }
+    },
+    {
+      "properties": {
+        "vital": {
+          "const": "physical.sensors"
+        },
+        "metric": {
+          "const": "primary"
+        },
+        "unit": {
+          "const": "ratio"
+        },
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0
+        }
+      }
+    },
+    {
+      "properties": {
+        "vital": {
+          "const": "physical.load"
+        },
+        "metric": {
+          "const": "primary"
+        },
+        "unit": {
+          "const": "ratio"
+        },
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0.0,
+          "maximum": 100.0
+        }
+      }
+    },
+    {
+      "properties": {
+        "vital": {
+          "const": "physical.environment"
+        },
+        "metric": {
+          "const": "primary"
+        },
+        "unit": {
+          "const": "ratio"
+        },
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0
+        }
+      }
+    },
+    {
+      "properties": {
+        "vital": {
+          "const": "physical.wear"
+        },
+        "metric": {
+          "const": "primary"
+        },
+        "unit": {
+          "const": "ratio"
+        },
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0
+        }
+      }
+    },
+    {
+      "properties": {
+        "vital": {
+          "const": "physical.reflex"
+        },
+        "metric": {
+          "const": "primary"
+        },
+        "unit": {
+          "const": "ratio"
+        },
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0
+        }
+      }
+    }
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "quality": {
+            "const": "GOOD"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "value": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "quality": {
+            "enum": [
+              "MISSING",
+              "UNSUPPORTED"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "value": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "applicable": {
+            "const": false
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "value": {
+            "type": "null"
+          }
+        }
+      }
+    }
+  ]
+}

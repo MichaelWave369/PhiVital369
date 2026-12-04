@@ -1,0 +1,45 @@
+{
+  "head": "58ef2a8d7d4bce4c94091c73838bb50d44070650",
+  "push_run": 47223379213,
+  "pr_run": 47223379253,
+  "findings": [
+    {
+      "job": 144671184046,
+      "check": "Windows persistence",
+      "failure": "interrupted_tail_preserved_and_second_writer_denied: Access is denied (os error 5)",
+      "repair": "Use a locked read/write handle, seek to end before appends; retain exclusive data-file lock and torn-tail regression."
+    },
+    {
+      "job": 144671184186,
+      "check": "Browser responsive layout",
+      "failure": "horizontal overflow viewport 768 content 791 station 6",
+      "repair": "Use two-column tablet statistics and intrinsic-width-safe text wrapping; retain exact no-overflow assertion."
+    },
+    {
+      "job": 144671184268,
+      "check": "Cold-start integrity",
+      "failure": "CLI verify returned exit status 1 after host telemetry",
+      "reproduction": "1024 arbitrary finite ratios fail hash verification after serde_json default float readback",
+      "repair": "Enable serde_json float_roundtrip and retain numeric integrity regression."
+    },
+    {
+      "job": 144671183500,
+      "check": "Hosted dependency graph",
+      "failure": "Dependency review is not supported on this repository; dependency graph disabled",
+      "repair": "Implement offline lockfile-diff, exact-pin, approved-registry and immutable-checksum review; strict vulnerability audits retained."
+    },
+    {
+      "job": 144671183988,
+      "check": "macOS runner",
+      "failure": "Job did not execute; macos-14 is retired according to official runner announcement",
+      "repair": "Use supported macos-15 native runner",
+      "source": "https://github.com/actions/runner-images"
+    }
+  ],
+  "follow_up": {
+    "head": "4fbf7f150997eead9180186e435b8650a5f79e88",
+    "job": 144679218978,
+    "finding": "Two ownership tests collided on timestamp-only temporary paths under Windows clock resolution",
+    "repair": "An atomic per-process serial makes test paths unique; parallel execution and all assertions remain enabled."
+  }
+}

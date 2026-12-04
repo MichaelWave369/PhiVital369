@@ -1,0 +1,9 @@
+    Checking serde_json v1.0.145
+    Checking phivital-core v0.1.0-rc.1 (/workspace/scratch/84fba2810a97/PhiVital369/crates/phivital-core)
+    Checking axum v0.8.6
+    Checking phivital-engine v0.1.0-rc.1 (/workspace/scratch/84fba2810a97/PhiVital369/crates/phivital-engine)
+    Checking phivital-ledger v0.1.0-rc.1 (/workspace/scratch/84fba2810a97/PhiVital369/crates/phivital-ledger)
+    Checking phivital-lab v0.1.0-rc.1 (/workspace/scratch/84fba2810a97/PhiVital369/crates/phivital-lab)
+    Checking phivital-adapters v0.1.0-rc.1 (/workspace/scratch/84fba2810a97/PhiVital369/crates/phivital-adapters)
+    Checking phivital-app v0.1.0-rc.1 (/workspace/scratch/84fba2810a97/PhiVital369/crates/phivital-app)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 7.89s

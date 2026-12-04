@@ -1,0 +1,189 @@
+{
+  "candidate": "0.1.0-rc.1",
+  "date": "2026-12-03",
+  "platform": "Linux",
+  "architecture": "x86_64",
+  "status": "PASS",
+  "independent_review": false,
+  "steps": [
+    {
+      "name": "format",
+      "command": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--check"
+      ],
+      "return_code": 0,
+      "seconds": 0.323,
+      "log": "local-format.log",
+      "status": "PASS"
+    },
+    {
+      "name": "rust-tests",
+      "command": [
+        "cargo",
+        "test",
+        "--workspace",
+        "--locked"
+      ],
+      "return_code": 0,
+      "seconds": 14.882,
+      "log": "local-rust-tests.log",
+      "status": "PASS",
+      "tests_passed": 47
+    },
+    {
+      "name": "clippy",
+      "command": [
+        "cargo",
+        "clippy",
+        "--workspace",
+        "--all-targets",
+        "--locked",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "return_code": 0,
+      "seconds": 7.983,
+      "log": "local-clippy.log",
+      "status": "PASS"
+    },
+    {
+      "name": "debug-build",
+      "command": [
+        "cargo",
+        "build",
+        "--locked"
+      ],
+      "return_code": 0,
+      "seconds": 6.408,
+      "log": "local-debug-build.log",
+      "status": "PASS"
+    },
+    {
+      "name": "system-tests",
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "return_code": 0,
+      "seconds": 28.19,
+      "log": "local-system-tests.log",
+      "status": "PASS",
+      "tests_executed": 14
+    },
+    {
+      "name": "browser",
+      "command": [
+        "node",
+        "tests/browser.cjs"
+      ],
+      "return_code": 0,
+      "seconds": 10.653,
+      "log": "local-browser.log",
+      "status": "PASS"
+    },
+    {
+      "name": "docs",
+      "command": [
+        "python3",
+        "scripts/check_docs.py"
+      ],
+      "return_code": 0,
+      "seconds": 0.049,
+      "log": "local-docs.log",
+      "status": "PASS"
+    },
+    {
+      "name": "strict-cargo-audit",
+      "command": [
+        "cargo",
+        "audit",
+        "--deny",
+        "warnings"
+      ],
+      "return_code": 0,
+      "seconds": 12.221,
+      "log": "local-strict-cargo-audit.log",
+      "status": "PASS"
+    },
+    {
+      "name": "npm-audit",
+      "command": [
+        "npm",
+        "audit",
+        "--audit-level=low"
+      ],
+      "return_code": 0,
+      "seconds": 3.949,
+      "log": "local-npm-audit.log",
+      "status": "PASS"
+    },
+    {
+      "name": "release-build",
+      "command": [
+        "cargo",
+        "build",
+        "--release",
+        "--locked"
+      ],
+      "return_code": 0,
+      "seconds": 20.634,
+      "log": "local-release-build.log",
+      "status": "PASS"
+    },
+    {
+      "name": "offline-release-build",
+      "command": [
+        "cargo",
+        "build",
+        "--release",
+        "--locked",
+        "--offline"
+      ],
+      "return_code": 0,
+      "seconds": 0.142,
+      "log": "local-offline-release-build.log",
+      "status": "PASS"
+    },
+    {
+      "name": "launcher-smoke",
+      "command": [
+        "bash",
+        "Launch-PhiVital.sh",
+        "--smoke-test"
+      ],
+      "return_code": 0,
+      "seconds": 0.01,
+      "log": "local-launcher-smoke.log",
+      "status": "PASS"
+    },
+    {
+      "name": "package",
+      "command": [
+        "python3",
+        "scripts/package.py"
+      ],
+      "return_code": 0,
+      "seconds": 0.412,
+      "log": "local-package.log",
+      "status": "PASS"
+    }
+  ],
+  "untested": [
+    "real GPU",
+    "PHB hardware",
+    "native companion runtimes",
+    "manual assistive technology",
+    "Windows/macOS until native CI"
+  ]
+}

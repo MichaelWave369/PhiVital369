@@ -1,0 +1,713 @@
+{
+  "schema_version": 1,
+  "vitals": [
+    {
+      "id": "cognitive.execution",
+      "name": "Execution pulse",
+      "domain": "COGNITIVE",
+      "definition": "Verified progress events per observation interval",
+      "metrics": [
+        {
+          "name": "primary",
+          "unit": "events",
+          "minimum": 0.0,
+          "maximum": 1000000.0,
+          "nominal": 1.0,
+          "warning": 0.5,
+          "critical": 0.0,
+          "direction": "LOW"
+        },
+        {
+          "name": "tool_response",
+          "unit": "ratio",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "nominal": 1.0,
+          "warning": 0.8,
+          "critical": 0.0,
+          "direction": "LOW"
+        }
+      ],
+      "freshness_ms": 5000,
+      "baseline_method": "Operator-controlled, per entity/session/workload median and MAD, 31 qualified samples",
+      "uncertainty": "Optional absolute standard uncertainty in reading units; null means unquantified",
+      "limitation": "Requires task-specific instrumentation and externally established ground truth",
+      "validation": "Finite values, declared units, provenance, freshness, monotonic sequence, negative controls",
+      "recovery_eligibility": "Proposal only; separately issued scope-bound permission required; physical advisory only"
+    },
+    {
+      "id": "cognitive.context",
+      "name": "Context sufficiency",
+      "domain": "COGNITIVE",
+      "definition": "Fraction of externally enumerated required context items available",
+      "metrics": [
+        {
+          "name": "primary",
+          "unit": "ratio",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "nominal": 1.0,
+          "warning": 0.7,
+          "critical": 0.3,
+          "direction": "LOW"
+        }
+      ],
+      "freshness_ms": 5000,
+      "baseline_method": "Operator-controlled, per entity/session/workload median and MAD, 31 qualified samples",
+      "uncertainty": "Optional absolute standard uncertainty in reading units; null means unquantified",
+      "limitation": "Requires task-specific instrumentation and externally established ground truth",
+      "validation": "Finite values, declared units, provenance, freshness, monotonic sequence, negative controls",
+      "recovery_eligibility": "Proposal only; separately issued scope-bound permission required; physical advisory only"
+    },
+    {
+      "id": "cognitive.validation",
+      "name": "Reasoning validation",
+      "domain": "COGNITIVE",
+      "definition": "Fraction of external assertions passing; no hidden reasoning access",
+      "metrics": [
+        {
+          "name": "primary",
+          "unit": "ratio",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "nominal": 1.0,
+          "warning": 0.9,
+          "critical": 0.5,
+          "direction": "LOW"
+        }
+      ],
+      "freshness_ms": 5000,
+      "baseline_method": "Operator-controlled, per entity/session/workload median and MAD, 31 qualified samples",
+      "uncertainty": "Optional absolute standard uncertainty in reading units; null means unquantified",
+      "limitation": "Requires task-specific instrumentation and externally established ground truth",
+      "validation": "Finite values, declared units, provenance, freshness, monotonic sequence, negative controls",
+      "recovery_eligibility": "Proposal only; separately issued scope-bound permission required; physical advisory only"
+    },
+    {
+      "id": "cognitive.memory",
+      "name": "Memory integrity",
+      "domain": "COGNITIVE",
+      "definition": "Fraction of checked retrieval/checkpoint hashes matching",
+      "metrics": [
+        {
+          "name": "primary",
+          "unit": "ratio",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "nominal": 1.0,
+          "warning": 0.99,
+          "critical": 0.9,
+          "direction": "LOW"
+        },
+        {
+          "name": "fragmentation",
+          "unit": "ratio",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "nominal": 0.0,
+          "warning": 0.5,
+          "critical": 0.8,
+          "direction": "HIGH"
+        }
+      ],
+      "freshness_ms": 5000,
+      "baseline_method": "Operator-controlled, per entity/session/workload median and MAD, 31 qualified samples",
+      "uncertainty": "Optional absolute standard uncertainty in reading units; null means unquantified",
+      "limitation": "Requires task-specific instrumentation and externally established ground truth",
+      "validation": "Finite values, declared units, provenance, freshness, monotonic sequence, negative controls",
+      "recovery_eligibility": "Proposal only; separately issued scope-bound permission required; physical advisory only"
+    },
+    {
+      "id": "cognitive.objective",
+      "name": "Objective alignment",
+      "domain": "COGNITIVE",
+      "definition": "Fraction of explicit authorized objective checks passing",
+      "metrics": [
+        {
+          "name": "primary",
+          "unit": "ratio",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "nominal": 1.0,
+          "warning": 0.9,
+          "critical": 0.5,
+          "direction": "LOW"
+        }
+      ],
+      "freshness_ms": 5000,
+      "baseline_method": "Operator-controlled, per entity/session/workload median and MAD, 31 qualified samples",
+      "uncertainty": "Optional absolute standard uncertainty in reading units; null means unquantified",
+      "limitation": "Requires task-specific instrumentation and externally established ground truth",
+      "validation": "Finite values, declared units, provenance, freshness, monotonic sequence, negative controls",
+      "recovery_eligibility": "Proposal only; separately issued scope-bound permission required; physical advisory only"
+    },
+    {
+      "id": "cognitive.identity",
+      "name": "Identity continuity",
+      "domain": "COGNITIVE",
+      "definition": "Fraction of declared session lineage checks verified",
+      "metrics": [
+        {
+          "name": "primary",
+          "unit": "ratio",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "nominal": 1.0,
+          "warning": 0.99,
+          "critical": 0.5,
+          "direction": "LOW"
+        }
+      ],
+      "freshness_ms": 5000,
+      "baseline_method": "Operator-controlled, per entity/session/workload median and MAD, 31 qualified samples",
+      "uncertainty": "Optional absolute standard uncertainty in reading units; null means unquantified",
+      "limitation": "Requires task-specific instrumentation and externally established ground truth",
+      "validation": "Finite values, declared units, provenance, freshness, monotonic sequence, negative controls",
+      "recovery_eligibility": "Proposal only; separately issued scope-bound permission required; physical advisory only"
+    },
+    {
+      "id": "cognitive.loops",
+      "name": "Loop detection",
+      "domain": "COGNITIVE",
+      "definition": "Consecutive repeated actions with no verified progress",
+      "metrics": [
+        {
+          "name": "primary",
+          "unit": "count",
+          "minimum": 0.0,
+          "maximum": 1000000.0,
+          "nominal": 0.0,
+          "warning": 3.0,
+          "critical": 6.0,
+          "direction": "HIGH"
+        }
+      ],
+      "freshness_ms": 5000,
+      "baseline_method": "Operator-controlled, per entity/session/workload median and MAD, 31 qualified samples",
+      "uncertainty": "Optional absolute standard uncertainty in reading units; null means unquantified",
+      "limitation": "Requires task-specific instrumentation and externally established ground truth",
+      "validation": "Finite values, declared units, provenance, freshness, monotonic sequence, negative controls",
+      "recovery_eligibility": "Proposal only; separately issued scope-bound permission required; physical advisory only"
+    },
+    {
+      "id": "cognitive.reserves",
+      "name": "Operational reserves",
+      "domain": "COGNITIVE",
+      "definition": "Minimum remaining fraction among explicitly supplied execution budgets",
+      "metrics": [
+        {
+          "name": "primary",
+          "unit": "ratio",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "nominal": 0.8,
+          "warning": 0.2,
+          "critical": 0.05,
+          "direction": "LOW"
+        },
+        {
+          "name": "memory_available",
+          "unit": "bytes",
+          "minimum": 0.0,
+          "maximum": 1e+18,
+          "nominal": 0.0,
+          "warning": 1e+18,
+          "critical": 1e+18,
+          "direction": "HIGH"
+        },
+        {
+          "name": "process_memory",
+          "unit": "bytes",
+          "minimum": 0.0,
+          "maximum": 1e+18,
+          "nominal": 0.0,
+          "warning": 1e+18,
+          "critical": 1e+18,
+          "direction": "HIGH"
+        },
+        {
+          "name": "cpu_usage",
+          "unit": "percent",
+          "minimum": 0.0,
+          "maximum": 100000.0,
+          "nominal": 0.0,
+          "warning": 100000.0,
+          "critical": 100000.0,
+          "direction": "HIGH"
+        }
+      ],
+      "freshness_ms": 5000,
+      "baseline_method": "Operator-controlled, per entity/session/workload median and MAD, 31 qualified samples",
+      "uncertainty": "Optional absolute standard uncertainty in reading units; null means unquantified",
+      "limitation": "Requires task-specific instrumentation and externally established ground truth",
+      "validation": "Finite values, declared units, provenance, freshness, monotonic sequence, negative controls",
+      "recovery_eligibility": "Proposal only; separately issued scope-bound permission required; physical advisory only"
+    },
+    {
+      "id": "cognitive.defense",
+      "name": "Defensive integrity",
+      "domain": "COGNITIVE",
+      "definition": "Externally confirmed integrity violations in observation interval",
+      "metrics": [
+        {
+          "name": "primary",
+          "unit": "count",
+          "minimum": 0.0,
+          "maximum": 1000000.0,
+          "nominal": 0.0,
+          "warning": 1.0,
+          "critical": 2.0,
+          "direction": "HIGH"
+        }
+      ],
+      "freshness_ms": 5000,
+      "baseline_method": "Operator-controlled, per entity/session/workload median and MAD, 31 qualified samples",
+      "uncertainty": "Optional absolute standard uncertainty in reading units; null means unquantified",
+      "limitation": "Requires task-specific instrumentation and externally established ground truth",
+      "validation": "Finite values, declared units, provenance, freshness, monotonic sequence, negative controls",
+      "recovery_eligibility": "Proposal only; separately issued scope-bound permission required; physical advisory only"
+    },
+    {
+      "id": "circulatory.latency",
+      "name": "Signal latency",
+      "domain": "CIRCULATORY",
+      "definition": "One-way delivery duration on a specified data plane",
+      "metrics": [
+        {
+          "name": "primary",
+          "unit": "ms",
+          "minimum": 0.0,
+          "maximum": 1000000000.0,
+          "nominal": 8.0,
+          "warning": 100.0,
+          "critical": 500.0,
+          "direction": "HIGH"
+        }
+      ],
+      "freshness_ms": 5000,
+      "baseline_method": "Operator-controlled, per entity/session/workload median and MAD, 31 qualified samples",
+      "uncertainty": "Optional absolute standard uncertainty in reading units; null means unquantified",
+      "limitation": "Requires task-specific instrumentation and externally established ground truth",
+      "validation": "Finite values, declared units, provenance, freshness, monotonic sequence, negative controls",
+      "recovery_eligibility": "Proposal only; separately issued scope-bound permission required; physical advisory only"
+    },
+    {
+      "id": "circulatory.throughput",
+      "name": "Data throughput",
+      "domain": "CIRCULATORY",
+      "definition": "Validated delivered bytes per second",
+      "metrics": [
+        {
+          "name": "primary",
+          "unit": "bytes/s",
+          "minimum": 0.0,
+          "maximum": 1000000000000.0,
+          "nominal": 1000.0,
+          "warning": 100.0,
+          "critical": 1.0,
+          "direction": "LOW"
+        }
+      ],
+      "freshness_ms": 5000,
+      "baseline_method": "Operator-controlled, per entity/session/workload median and MAD, 31 qualified samples",
+      "uncertainty": "Optional absolute standard uncertainty in reading units; null means unquantified",
+      "limitation": "Requires task-specific instrumentation and externally established ground truth",
+      "validation": "Finite values, declared units, provenance, freshness, monotonic sequence, negative controls",
+      "recovery_eligibility": "Proposal only; separately issued scope-bound permission required; physical advisory only"
+    },
+    {
+      "id": "circulatory.integrity",
+      "name": "Message integrity",
+      "domain": "CIRCULATORY",
+      "definition": "Fraction of received packets passing a specified integrity check",
+      "metrics": [
+        {
+          "name": "primary",
+          "unit": "ratio",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "nominal": 1.0,
+          "warning": 0.99,
+          "critical": 0.9,
+          "direction": "LOW"
+        }
+      ],
+      "freshness_ms": 5000,
+      "baseline_method": "Operator-controlled, per entity/session/workload median and MAD, 31 qualified samples",
+      "uncertainty": "Optional absolute standard uncertainty in reading units; null means unquantified",
+      "limitation": "Requires task-specific instrumentation and externally established ground truth",
+      "validation": "Finite values, declared units, provenance, freshness, monotonic sequence, negative controls",
+      "recovery_eligibility": "Proposal only; separately issued scope-bound permission required; physical advisory only"
+    },
+    {
+      "id": "circulatory.connectivity",
+      "name": "Mesh connectivity",
+      "domain": "CIRCULATORY",
+      "definition": "Reachable registered peers divided by expected peers on same plane",
+      "metrics": [
+        {
+          "name": "primary",
+          "unit": "ratio",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "nominal": 1.0,
+          "warning": 0.8,
+          "critical": 0.3,
+          "direction": "LOW"
+        },
+        {
+          "name": "dependency_available",
+          "unit": "ratio",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "nominal": 1.0,
+          "warning": 0.99,
+          "critical": 0.5,
+          "direction": "LOW"
+        }
+      ],
+      "freshness_ms": 5000,
+      "baseline_method": "Operator-controlled, per entity/session/workload median and MAD, 31 qualified samples",
+      "uncertainty": "Optional absolute standard uncertainty in reading units; null means unquantified",
+      "limitation": "Requires task-specific instrumentation and externally established ground truth",
+      "validation": "Finite values, declared units, provenance, freshness, monotonic sequence, negative controls",
+      "recovery_eligibility": "Proposal only; separately issued scope-bound permission required; physical advisory only"
+    },
+    {
+      "id": "circulatory.redundancy",
+      "name": "Route redundancy",
+      "domain": "CIRCULATORY",
+      "definition": "Available edge-disjoint data routes on declared plane",
+      "metrics": [
+        {
+          "name": "primary",
+          "unit": "count",
+          "minimum": 0.0,
+          "maximum": 1000.0,
+          "nominal": 2.0,
+          "warning": 1.0,
+          "critical": 0.0,
+          "direction": "LOW"
+        }
+      ],
+      "freshness_ms": 5000,
+      "baseline_method": "Operator-controlled, per entity/session/workload median and MAD, 31 qualified samples",
+      "uncertainty": "Optional absolute standard uncertainty in reading units; null means unquantified",
+      "limitation": "Requires task-specific instrumentation and externally established ground truth",
+      "validation": "Finite values, declared units, provenance, freshness, monotonic sequence, negative controls",
+      "recovery_eligibility": "Proposal only; separately issued scope-bound permission required; physical advisory only"
+    },
+    {
+      "id": "circulatory.coherence",
+      "name": "Clock and sequence coherence",
+      "domain": "CIRCULATORY",
+      "definition": "Fraction of packets passing monotonic sequence and clock checks",
+      "metrics": [
+        {
+          "name": "primary",
+          "unit": "ratio",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "nominal": 1.0,
+          "warning": 0.99,
+          "critical": 0.8,
+          "direction": "LOW"
+        }
+      ],
+      "freshness_ms": 5000,
+      "baseline_method": "Operator-controlled, per entity/session/workload median and MAD, 31 qualified samples",
+      "uncertainty": "Optional absolute standard uncertainty in reading units; null means unquantified",
+      "limitation": "Requires task-specific instrumentation and externally established ground truth",
+      "validation": "Finite values, declared units, provenance, freshness, monotonic sequence, negative controls",
+      "recovery_eligibility": "Proposal only; separately issued scope-bound permission required; physical advisory only"
+    },
+    {
+      "id": "circulatory.freshness",
+      "name": "Signal freshness",
+      "domain": "CIRCULATORY",
+      "definition": "Age of newest validated sensory packet",
+      "metrics": [
+        {
+          "name": "primary",
+          "unit": "ms",
+          "minimum": 0.0,
+          "maximum": 1000000000.0,
+          "nominal": 50.0,
+          "warning": 2000.0,
+          "critical": 5000.0,
+          "direction": "HIGH"
+        }
+      ],
+      "freshness_ms": 5000,
+      "baseline_method": "Operator-controlled, per entity/session/workload median and MAD, 31 qualified samples",
+      "uncertainty": "Optional absolute standard uncertainty in reading units; null means unquantified",
+      "limitation": "Requires task-specific instrumentation and externally established ground truth",
+      "validation": "Finite values, declared units, provenance, freshness, monotonic sequence, negative controls",
+      "recovery_eligibility": "Proposal only; separately issued scope-bound permission required; physical advisory only"
+    },
+    {
+      "id": "circulatory.failover",
+      "name": "Failover readiness",
+      "domain": "CIRCULATORY",
+      "definition": "Fraction of declared data-only failover drills passing",
+      "metrics": [
+        {
+          "name": "primary",
+          "unit": "ratio",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "nominal": 1.0,
+          "warning": 0.9,
+          "critical": 0.5,
+          "direction": "LOW"
+        }
+      ],
+      "freshness_ms": 5000,
+      "baseline_method": "Operator-controlled, per entity/session/workload median and MAD, 31 qualified samples",
+      "uncertainty": "Optional absolute standard uncertainty in reading units; null means unquantified",
+      "limitation": "Requires task-specific instrumentation and externally established ground truth",
+      "validation": "Finite values, declared units, provenance, freshness, monotonic sequence, negative controls",
+      "recovery_eligibility": "Proposal only; separately issued scope-bound permission required; physical advisory only"
+    },
+    {
+      "id": "circulatory.isolation",
+      "name": "Communication isolation",
+      "domain": "CIRCULATORY",
+      "definition": "Confirmed cross-plane authorization violations",
+      "metrics": [
+        {
+          "name": "primary",
+          "unit": "count",
+          "minimum": 0.0,
+          "maximum": 1000000.0,
+          "nominal": 0.0,
+          "warning": 1.0,
+          "critical": 2.0,
+          "direction": "HIGH"
+        }
+      ],
+      "freshness_ms": 5000,
+      "baseline_method": "Operator-controlled, per entity/session/workload median and MAD, 31 qualified samples",
+      "uncertainty": "Optional absolute standard uncertainty in reading units; null means unquantified",
+      "limitation": "Requires task-specific instrumentation and externally established ground truth",
+      "validation": "Finite values, declared units, provenance, freshness, monotonic sequence, negative controls",
+      "recovery_eligibility": "Proposal only; separately issued scope-bound permission required; physical advisory only"
+    },
+    {
+      "id": "physical.power",
+      "name": "Power reserves",
+      "domain": "PHYSICAL",
+      "definition": "Reported remaining energy fraction from synthetic power model",
+      "metrics": [
+        {
+          "name": "primary",
+          "unit": "ratio",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "nominal": 0.8,
+          "warning": 0.2,
+          "critical": 0.05,
+          "direction": "LOW"
+        }
+      ],
+      "freshness_ms": 5000,
+      "baseline_method": "Operator-controlled, per entity/session/workload median and MAD, 31 qualified samples",
+      "uncertainty": "Optional absolute standard uncertainty in reading units; null means unquantified",
+      "limitation": "Synthetic software thresholds; no physical qualification",
+      "validation": "Finite values, declared units, provenance, freshness, monotonic sequence, negative controls",
+      "recovery_eligibility": "Proposal only; separately issued scope-bound permission required; physical advisory only"
+    },
+    {
+      "id": "physical.voltage",
+      "name": "Voltage stability",
+      "domain": "PHYSICAL",
+      "definition": "Absolute fractional deviation from explicitly declared synthetic reference",
+      "metrics": [
+        {
+          "name": "primary",
+          "unit": "ratio",
+          "minimum": 0.0,
+          "maximum": 100.0,
+          "nominal": 0.01,
+          "warning": 0.08,
+          "critical": 0.15,
+          "direction": "HIGH"
+        }
+      ],
+      "freshness_ms": 5000,
+      "baseline_method": "Operator-controlled, per entity/session/workload median and MAD, 31 qualified samples",
+      "uncertainty": "Optional absolute standard uncertainty in reading units; null means unquantified",
+      "limitation": "Synthetic software thresholds; no physical qualification",
+      "validation": "Finite values, declared units, provenance, freshness, monotonic sequence, negative controls",
+      "recovery_eligibility": "Proposal only; separately issued scope-bound permission required; physical advisory only"
+    },
+    {
+      "id": "physical.thermal",
+      "name": "Thermal condition",
+      "domain": "PHYSICAL",
+      "definition": "Fictional module temperature; demo thresholds only",
+      "metrics": [
+        {
+          "name": "primary",
+          "unit": "degC",
+          "minimum": -273.15,
+          "maximum": 10000.0,
+          "nominal": 28.0,
+          "warning": 60.0,
+          "critical": 80.0,
+          "direction": "HIGH"
+        }
+      ],
+      "freshness_ms": 5000,
+      "baseline_method": "Operator-controlled, per entity/session/workload median and MAD, 31 qualified samples",
+      "uncertainty": "Optional absolute standard uncertainty in reading units; null means unquantified",
+      "limitation": "Synthetic software thresholds; no physical qualification",
+      "validation": "Finite values, declared units, provenance, freshness, monotonic sequence, negative controls",
+      "recovery_eligibility": "Proposal only; separately issued scope-bound permission required; physical advisory only"
+    },
+    {
+      "id": "physical.structure",
+      "name": "Structural integrity",
+      "domain": "PHYSICAL",
+      "definition": "Fraction of enumerated inspection checks passing; no inferred strength",
+      "metrics": [
+        {
+          "name": "primary",
+          "unit": "ratio",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "nominal": 1.0,
+          "warning": 0.9,
+          "critical": 0.5,
+          "direction": "LOW"
+        }
+      ],
+      "freshness_ms": 5000,
+      "baseline_method": "Operator-controlled, per entity/session/workload median and MAD, 31 qualified samples",
+      "uncertainty": "Optional absolute standard uncertainty in reading units; null means unquantified",
+      "limitation": "Synthetic software thresholds; no physical qualification",
+      "validation": "Finite values, declared units, provenance, freshness, monotonic sequence, negative controls",
+      "recovery_eligibility": "Proposal only; separately issued scope-bound permission required; physical advisory only"
+    },
+    {
+      "id": "physical.sensors",
+      "name": "Sensor availability",
+      "domain": "PHYSICAL",
+      "definition": "Fraction of expected sensors with fresh valid readings",
+      "metrics": [
+        {
+          "name": "primary",
+          "unit": "ratio",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "nominal": 1.0,
+          "warning": 0.9,
+          "critical": 0.5,
+          "direction": "LOW"
+        }
+      ],
+      "freshness_ms": 5000,
+      "baseline_method": "Operator-controlled, per entity/session/workload median and MAD, 31 qualified samples",
+      "uncertainty": "Optional absolute standard uncertainty in reading units; null means unquantified",
+      "limitation": "Synthetic software thresholds; no physical qualification",
+      "validation": "Finite values, declared units, provenance, freshness, monotonic sequence, negative controls",
+      "recovery_eligibility": "Proposal only; separately issued scope-bound permission required; physical advisory only"
+    },
+    {
+      "id": "physical.load",
+      "name": "Load distribution",
+      "domain": "PHYSICAL",
+      "definition": "Maximum fictional module load divided by fictional reference budget",
+      "metrics": [
+        {
+          "name": "primary",
+          "unit": "ratio",
+          "minimum": 0.0,
+          "maximum": 100.0,
+          "nominal": 0.4,
+          "warning": 0.8,
+          "critical": 1.0,
+          "direction": "HIGH"
+        }
+      ],
+      "freshness_ms": 5000,
+      "baseline_method": "Operator-controlled, per entity/session/workload median and MAD, 31 qualified samples",
+      "uncertainty": "Optional absolute standard uncertainty in reading units; null means unquantified",
+      "limitation": "Synthetic software thresholds; no physical qualification",
+      "validation": "Finite values, declared units, provenance, freshness, monotonic sequence, negative controls",
+      "recovery_eligibility": "Proposal only; separately issued scope-bound permission required; physical advisory only"
+    },
+    {
+      "id": "physical.environment",
+      "name": "Environmental exposure",
+      "domain": "PHYSICAL",
+      "definition": "Synthetic exposure index from declared fixture, dimensionless",
+      "metrics": [
+        {
+          "name": "primary",
+          "unit": "ratio",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "nominal": 0.1,
+          "warning": 0.6,
+          "critical": 0.9,
+          "direction": "HIGH"
+        }
+      ],
+      "freshness_ms": 5000,
+      "baseline_method": "Operator-controlled, per entity/session/workload median and MAD, 31 qualified samples",
+      "uncertainty": "Optional absolute standard uncertainty in reading units; null means unquantified",
+      "limitation": "Synthetic software thresholds; no physical qualification",
+      "validation": "Finite values, declared units, provenance, freshness, monotonic sequence, negative controls",
+      "recovery_eligibility": "Proposal only; separately issued scope-bound permission required; physical advisory only"
+    },
+    {
+      "id": "physical.wear",
+      "name": "Component wear",
+      "domain": "PHYSICAL",
+      "definition": "Synthetic consumed fraction of a declared fictional component life",
+      "metrics": [
+        {
+          "name": "primary",
+          "unit": "ratio",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "nominal": 0.1,
+          "warning": 0.7,
+          "critical": 0.95,
+          "direction": "HIGH"
+        }
+      ],
+      "freshness_ms": 5000,
+      "baseline_method": "Operator-controlled, per entity/session/workload median and MAD, 31 qualified samples",
+      "uncertainty": "Optional absolute standard uncertainty in reading units; null means unquantified",
+      "limitation": "Synthetic software thresholds; no physical qualification",
+      "validation": "Finite values, declared units, provenance, freshness, monotonic sequence, negative controls",
+      "recovery_eligibility": "Proposal only; separately issued scope-bound permission required; physical advisory only"
+    },
+    {
+      "id": "physical.reflex",
+      "name": "Reflex availability",
+      "domain": "PHYSICAL",
+      "definition": "Fresh independent Reflex-status witness availability; no authority",
+      "metrics": [
+        {
+          "name": "primary",
+          "unit": "ratio",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "nominal": 1.0,
+          "warning": 0.99,
+          "critical": 0.5,
+          "direction": "LOW"
+        }
+      ],
+      "freshness_ms": 5000,
+      "baseline_method": "Operator-controlled, per entity/session/workload median and MAD, 31 qualified samples",
+      "uncertainty": "Optional absolute standard uncertainty in reading units; null means unquantified",
+      "limitation": "Synthetic software thresholds; no physical qualification",
+      "validation": "Finite values, declared units, provenance, freshness, monotonic sequence, negative controls",
+      "recovery_eligibility": "Proposal only; separately issued scope-bound permission required; physical advisory only"
+    }
+  ]
+}

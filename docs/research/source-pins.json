@@ -1,0 +1,84 @@
+{
+  "reviewed_at": "2026-12-03",
+  "runtime_verified": false,
+  "repositories": [
+    {
+      "name": "PhiOS",
+      "revision": "883a97a1797ab05ccfda866a2872a9a548a5eca6",
+      "readme_blob": "3d057271c022dc9a2593a79b4a1a79fd5f6de682",
+      "source": "phios/evidence_ref.py",
+      "source_blob": "62d902a3dba204f9788533e6daf3b158251bbbbe"
+    },
+    {
+      "name": "PhiKernel",
+      "revision": "b2e06346050be71f7dd6914243f7bbadb2f1ec00",
+      "readme_blob": "353957b15c8be0b3fd95c718a459455ddb1b19e1",
+      "source": "native/r03/Cargo.toml",
+      "source_blob": "d831f441fc0cadee9e8f542d6c69ba744378b4d3"
+    },
+    {
+      "name": "PhiGenesis",
+      "revision": "d45653b0e62ec73b1efcc49ba68940560a3c33d7",
+      "readme_blob": "c258fa9ab4e20311a1bdf20d0b5e83ed4cd11d20",
+      "source": "runtime/cycle3/protocol.mjs",
+      "source_blob": "8ec0204c74e8385362684d1b7f241ba6e9c49e4c"
+    },
+    {
+      "name": "PhiMemory9",
+      "revision": "d6e5ab1bead458d9af37636d2e81782bf4314276",
+      "readme_blob": "09bc8ea5d560f85e9085701f5e5447035e781285",
+      "source": "src/phimemory9/evidence.py",
+      "source_blob": "ee1a7b6603ac8f25baf47817a43f0cb6a82a7ca5"
+    },
+    {
+      "name": "Agentora",
+      "revision": "63b7c8a58894dc0eecb038a7876cbed4278716fc",
+      "readme_blob": "16451d65dda2af95fcb915fd90b2583bbf5e06ea",
+      "source": "server/app/services/runtime/actions.py",
+      "source_blob": "5855adb42f1c31d4fe7900ac6e8b522666389386"
+    },
+    {
+      "name": "PhiSemantics",
+      "revision": "e96f9612daf0e8460cb82c1883b399ee2a0be8f8",
+      "readme_blob": "0284fe7b8b665840ee958a4375040149bdedada0",
+      "source": "src/registry.rs",
+      "source_blob": "42fc7c58ed1f27b0e4c7212e7c491686d9cc5008"
+    },
+    {
+      "name": "PhiDote",
+      "revision": "d6d42fb60090a6ce156c87560ca0d294d282ab23",
+      "readme_blob": "c63599ee28505a9cb1ea76e9e14a29b163b8e48f",
+      "source": "src/lib.rs",
+      "source_blob": "efe17fc0b8bfe7edde00b1e7570d2a778167ca43"
+    },
+    {
+      "name": "PhiGPU",
+      "revision": "98617e506fdc58ab024bfd2cefd2835b8c2c55d2",
+      "readme_blob": "c66f6e397a814a5e88fd3f7282e02a1466da2d55",
+      "source": "src/lib.rs",
+      "source_blob": "6f7b4a76cba9787276223be67899fb2e380a295b"
+    },
+    {
+      "name": "pain-joy-continuum",
+      "revision": "9400aeccae4ce0dc5356217f81b96afd7489e8a0",
+      "readme_blob": "2552940b4afd0e09cd11d3641d9564e0862297d9"
+    },
+    {
+      "name": "Vibe",
+      "revision": "b5a0829b5eb13f342be4c8bfeb4d72213831c237",
+      "readme_blob": "50825832ae7ded10e653d5b69eec433565e53039",
+      "source": "vibe/native_contract.py",
+      "source_blob": "2a6682fe85c764bf606cd8380689cb0ebbf9a181"
+    }
+  ],
+  "phb": {
+    "visibility": "private",
+    "publication": "source contents withheld",
+    "review_receipt": "Owner-only evidence record; no excerpts in public repository"
+  },
+  "joyvein": {
+    "search_scope": "MichaelWave369 accessible repository name search",
+    "matches": 0,
+    "conclusion": "Documented family in PHB; independent repository not established"
+  }
+}

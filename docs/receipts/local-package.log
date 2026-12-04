@@ -1,0 +1,12 @@
+{
+  "version": "0.1.0-rc.1",
+  "platform": "linux",
+  "machine": "x86_64",
+  "artifact": "PhiVital369-0.1.0-rc.1-linux-x86_64.zip",
+  "bytes": 1548199,
+  "sha256": "964acf41ee7b9c9790ec24e1eebb2302c77aea58c3fb146c9e6d285b5ecd829e",
+  "file_count": 58,
+  "manifest_verified": true,
+  "extracted_binary_smoke": "PASS",
+  "production_release": false
+}
